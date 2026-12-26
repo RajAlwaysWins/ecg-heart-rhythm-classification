@@ -1,15 +1,67 @@
 {
   "title": "Detecting Abnormal Heart Rhythms from ECGs",
   "tag": "Cardiac electrical signals",
-  "description": "An ECG records the heart’s electrical activity. This study tests whether features of a ten-second recording can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm.",
+  "description": "The timing and shape of beats in an ECG carry information about heart rhythm. This study tests whether a model can use those clues to classify ten-second recordings from patients it has never seen.",
   "finding": "Gradient boosting detected 255 of 327 test recordings with a selected rhythm abnormality and flagged 89 of 1,666 sinus-rhythm controls. It detected 126 of 152 recordings labeled atrial fibrillation and 37 of 63 labeled sinus bradycardia.",
   "limits": "The benchmark covers selected recorded labels. It does not cover all cardiac abnormalities, and the rare rhythm categories contain too few test recordings for firm conclusions.",
-  "methods": [["Measure the signal","Extract features describing beat timing, waveform amplitude, and energy across frequency bands."],["Keep patients separate","Use PTB-XL’s official folds. All ECGs from a person stay on the same side of the training, validation, and test split."],["Choose the threshold on validation data","Compare a constant score, logistic regression, and gradient boosting. Use the test set only to report performance."]],
-  "facts": [["19,964","eligible ten-second ECGs"],["1,740","people in the held-out test set"]],
-  "metrics": [["roc_auc","ROC-AUC"],["average_precision","Average precision"]],
+  "methods": [
+    [
+      "Measure the signal",
+      "Extract features describing beat timing, waveform amplitude, and energy across frequency bands."
+    ],
+    [
+      "Keep patients separate",
+      "Use PTB-XL’s official folds. All ECGs from a person stay on the same side of the training, validation, and test split."
+    ],
+    [
+      "Choose the threshold on validation data",
+      "Compare a constant score, logistic regression, and gradient boosting. Use the test set only to report performance."
+    ]
+  ],
+  "facts": [
+    [
+      "19,964",
+      "eligible ten-second ECGs"
+    ],
+    [
+      "1,740",
+      "people in the held-out test set"
+    ]
+  ],
+  "metrics": [
+    [
+      "roc_auc",
+      "ROC-AUC"
+    ],
+    [
+      "average_precision",
+      "Average precision"
+    ]
+  ],
   "chartnote": "ROC-AUC and average precision summarize how the models rank records. About 16% of test ECGs were positive, which sets the average precision of the constant-score baseline.",
   "accent": "#176653",
   "source": "https://physionet.org/content/ptb-xl/1.0.3/",
   "repo": "https://github.com/RajAlwaysWins/ecg-heart-rhythm-classification",
-  "site": "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/"
+  "site": "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/",
+  "context_heading": "From heartbeat timing to rhythm classification",
+  "context": [
+    "An electrocardiogram (ECG) measures the heart’s electrical activity. A sequence of beats shows how fast the heart is beating, how regularly the beats occur, and how the signal changes across different views of the heart. Some rhythm abnormalities change one or more of those features. Beat timing and waveform measurements give the model clues that can be compared with the recorded rhythm labels.",
+    "The research question is how well a ten-second ECG can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm in patients who were absent from training. Holding out entire patients matters because several recordings from one patient can share patterns. The study also asks which individual rhythm labels occur most often among detections and misses.",
+    "PTB-XL provides 12-lead ECG waveforms and separate annotations that describe the rhythm. This study uses 19,964 eligible recordings. The model takes measurements from the waveforms, and the annotations define the reference category for each recording. The predefined patient folds provide a separate test set. The study can compare predictions against that set of annotated rhythms. The sinus-rhythm comparison group can still have other ECG findings, and rare rhythms have too few examples for firm conclusions."
+  ],
+  "related_intro": "All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Like the EEG study, this project tests generalization to unseen people. It classifies a whole recording instead of locating an event within one.",
+  "related": [
+    [
+      "Blood–brain barrier prediction",
+      "https://rajalwayswins.github.io/blood-brain-barrier-prediction/"
+    ],
+    [
+      "EEG seizure detection",
+      "https://rajalwayswins.github.io/eeg-seizure-detection/"
+    ],
+    [
+      "3D CT spleen segmentation",
+      "https://rajalwayswins.github.io/ct-organ-segmentation/"
+    ]
+  ]
 }

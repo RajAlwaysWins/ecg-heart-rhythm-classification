@@ -1,6 +1,10 @@
 # Detecting Abnormal Heart Rhythms from ECGs
 
-An electrocardiogram (ECG) records the heart’s electrical activity. Changes in the timing and shape of the signal can reflect different heart rhythms. This study asks how well a model can distinguish recordings with selected rhythm abnormalities from recordings labeled sinus rhythm using ten seconds of ECG data.
+An electrocardiogram (ECG) measures the heart’s electrical activity. A sequence of beats shows how fast the heart is beating, how regularly the beats occur, and how the signal changes across different views of the heart. Some rhythm abnormalities change one or more of those features. Beat timing and waveform measurements give the model clues that can be compared with the recorded rhythm labels.
+
+The research question is how well a ten-second ECG can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm in patients who were absent from training. Holding out entire patients matters because several recordings from one patient can share patterns. The study also asks which individual rhythm labels occur most often among detections and misses.
+
+PTB-XL provides 12-lead ECG waveforms and separate annotations that describe the rhythm. This study uses 19,964 eligible recordings. The model takes measurements from the waveforms, and the annotations define the reference category for each recording. The predefined patient folds provide a separate test set. The study can compare predictions against that set of annotated rhythms. The sinus-rhythm comparison group can still have other ECG findings, and rare rhythms have too few examples for firm conclusions.
 
 [Interactive project page](https://rajalwayswins.github.io/ecg-heart-rhythm-classification/) · [Aggregate results](reports/metrics.json) · [Reproduce the study](#reproduce-the-study)
 
@@ -40,3 +44,11 @@ uv run --locked python build_site.py
 The repository includes code, documentation, and aggregate metrics. ECG waveforms, patient identifiers, and per-record results are not published.
 
 Dataset citation: [Wagner et al., PTB-XL v1.0.3, PhysioNet](https://doi.org/10.13026/kfzx-aw45) and [the accompanying paper](https://doi.org/10.1038/s41597-020-0495-6).
+
+## Related studies
+
+All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Like the EEG study, this project tests generalization to unseen people. It classifies a whole recording instead of locating an event within one.
+
+- [Blood–brain barrier prediction](https://rajalwayswins.github.io/blood-brain-barrier-prediction/)
+- [EEG seizure detection](https://rajalwayswins.github.io/eeg-seizure-detection/)
+- [3D CT spleen segmentation](https://rajalwayswins.github.io/ct-organ-segmentation/)
