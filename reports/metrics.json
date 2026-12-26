@@ -124,14 +124,14 @@
     }
   ],
   "positive_rhythm_labels": {
-    "SBRAD": 632,
-    "AFLT": 73,
     "AFIB": 1510,
-    "STACH": 826,
-    "SVTAC": 27,
+    "AFLT": 73,
     "BIGU": 80,
-    "TRIGU": 20,
     "PSVT": 24,
-    "SVARR": 157
+    "SBRAD": 632,
+    "STACH": 826,
+    "SVARR": 157,
+    "SVTAC": 27,
+    "TRIGU": 20
   }
 }

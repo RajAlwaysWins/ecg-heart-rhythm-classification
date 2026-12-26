@@ -168,7 +168,9 @@ def run(path):
     report = {
         "partitions": counts,
         "test_metrics": results,
-        "positive_rhythm_labels": dict(Counter(code for row in rows for code in row)),
+        "positive_rhythm_labels": dict(
+            sorted(Counter(code for row in rows for code in row).items())
+        ),
     }
     Path("reports").mkdir(exist_ok=True)
     Path("reports/metrics.json").write_text(json.dumps(report, indent=2) + "\n")
