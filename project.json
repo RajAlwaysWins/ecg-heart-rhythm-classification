@@ -1,7 +1,7 @@
 {
   "title": "Detecting Abnormal Heart Rhythms from ECGs",
   "tag": "Cardiac electrical signals",
-  "description": "The timing and shape of beats in an ECG carry information about heart rhythm. This study tests whether a model can use those clues to classify ten-second recordings from patients it has never seen.",
+  "description": "I used 10-second ECGs to see which heart rhythm abnormalities a model could pick up in patients whose recordings it had never seen.",
   "finding": "Gradient boosting detected 255 of 327 test recordings with a selected rhythm abnormality and flagged 89 of 1,666 sinus-rhythm controls. It detected 126 of 152 recordings labeled atrial fibrillation and 37 of 63 labeled sinus bradycardia.",
   "limits": "The benchmark covers selected recorded labels. It does not cover all cardiac abnormalities, and the rare rhythm categories contain too few test recordings for firm conclusions.",
   "methods": [
@@ -43,13 +43,13 @@
   "source": "https://physionet.org/content/ptb-xl/1.0.3/",
   "repo": "https://github.com/RajAlwaysWins/ecg-heart-rhythm-classification",
   "site": "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/",
-  "context_heading": "From heartbeat timing to rhythm classification",
+  "context_heading": "What a short ECG can tell the model",
   "context": [
-    "An electrocardiogram (ECG) measures the heart’s electrical activity. A sequence of beats shows how fast the heart is beating, how regularly the beats occur, and how the signal changes across different views of the heart. Some rhythm abnormalities change one or more of those features. Beat timing and waveform measurements give the model clues that can be compared with the recorded rhythm labels.",
-    "The research question is how well a ten-second ECG can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm in patients who were absent from training. Holding out entire patients matters because several recordings from one patient can share patterns. The study also asks which individual rhythm labels occur most often among detections and misses.",
-    "PTB-XL provides 12-lead ECG waveforms and separate annotations that describe the rhythm. This study uses 19,964 eligible recordings. The model takes measurements from the waveforms, and the annotations define the reference category for each recording. The predefined patient folds provide a separate test set. The study can compare predictions against that set of annotated rhythms. The sinus-rhythm comparison group can still have other ECG findings, and rare rhythms have too few examples for firm conclusions."
+    "Ten seconds of an electrocardiogram (ECG) can show how far apart the beats are, whether they follow a steady rhythm, and how their shape changes across different views of the heart. I wanted to see whether a model could use those clues to distinguish rhythms such as atrial fibrillation from sinus rhythm.",
+    "I pulled measurements from 19,964 recordings in PTB-XL and used the dataset’s rhythm annotations to check the predictions. I kept each patient’s recordings together when dividing the data. Two ECGs from the same person can share features, so I wanted every patient in the test set to be new to the model.",
+    "I broke down the results by rhythm to see where the models tended to miss cases. Some rhythms appeared only a few times, so there was more to learn from the ones that showed up often."
   ],
-  "related_intro": "All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Like the EEG study, this project tests generalization to unseen people. It classifies a whole recording instead of locating an event within one.",
+  "related_intro": "My EEG project also tests on people the models haven’t seen before. There I’m looking for when a seizure happens. Here I’m assigning a rhythm label to a whole recording.",
   "related": [
     [
       "Blood–brain barrier prediction",

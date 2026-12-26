@@ -1,10 +1,10 @@
 # Detecting Abnormal Heart Rhythms from ECGs
 
-An electrocardiogram (ECG) measures the heart’s electrical activity. A sequence of beats shows how fast the heart is beating, how regularly the beats occur, and how the signal changes across different views of the heart. Some rhythm abnormalities change one or more of those features. Beat timing and waveform measurements give the model clues that can be compared with the recorded rhythm labels.
+Ten seconds of an electrocardiogram (ECG) can show how far apart the beats are, whether they follow a steady rhythm, and how their shape changes across different views of the heart. I wanted to see whether a model could use those clues to distinguish rhythms such as atrial fibrillation from sinus rhythm.
 
-The research question is how well a ten-second ECG can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm in patients who were absent from training. Holding out entire patients matters because several recordings from one patient can share patterns. The study also asks which individual rhythm labels occur most often among detections and misses.
+I pulled measurements from 19,964 recordings in PTB-XL and used the dataset’s rhythm annotations to check the predictions. I kept each patient’s recordings together when dividing the data. Two ECGs from the same person can share features, so I wanted every patient in the test set to be new to the model.
 
-PTB-XL provides 12-lead ECG waveforms and separate annotations that describe the rhythm. This study uses 19,964 eligible recordings. The model takes measurements from the waveforms, and the annotations define the reference category for each recording. The predefined patient folds provide a separate test set. The study can compare predictions against that set of annotated rhythms. The sinus-rhythm comparison group can still have other ECG findings, and rare rhythms have too few examples for firm conclusions.
+I broke down the results by rhythm to see where the models tended to miss cases. Some rhythms appeared only a few times, so there was more to learn from the ones that showed up often.
 
 [Interactive project page](https://rajalwayswins.github.io/ecg-heart-rhythm-classification/) · [Aggregate results](reports/metrics.json) · [Reproduce the study](#reproduce-the-study)
 
@@ -47,7 +47,7 @@ Dataset citation: [Wagner et al., PTB-XL v1.0.3, PhysioNet](https://doi.org/10.1
 
 ## Related studies
 
-All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Like the EEG study, this project tests generalization to unseen people. It classifies a whole recording instead of locating an event within one.
+My EEG project also tests on people the models haven’t seen before. There I’m looking for when a seizure happens. Here I’m assigning a rhythm label to a whole recording.
 
 - [Blood–brain barrier prediction](https://rajalwayswins.github.io/blood-brain-barrier-prediction/)
 - [EEG seizure detection](https://rajalwayswins.github.io/eeg-seizure-detection/)
