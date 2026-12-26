@@ -1,0 +1,15 @@
+{
+  "title": "Detecting Abnormal Heart Rhythms from ECGs",
+  "tag": "Cardiac electrical signals",
+  "description": "An ECG records the heart’s electrical activity. This study tests whether features of a ten-second recording can distinguish selected rhythm abnormalities from recordings labeled sinus rhythm.",
+  "finding": "Gradient boosting detected 255 of 327 test recordings with a selected rhythm abnormality and flagged 89 of 1,666 sinus-rhythm controls. It detected 126 of 152 recordings labeled atrial fibrillation and 37 of 63 labeled sinus bradycardia.",
+  "limits": "The benchmark covers selected recorded labels. It does not cover all cardiac abnormalities, and the rare rhythm categories contain too few test recordings for firm conclusions.",
+  "methods": [["Measure the signal","Extract features describing beat timing, waveform amplitude, and energy across frequency bands."],["Keep patients separate","Use PTB-XL’s official folds. All ECGs from a person stay on the same side of the training, validation, and test split."],["Choose the threshold on validation data","Compare a constant score, logistic regression, and gradient boosting. Use the test set only to report performance."]],
+  "facts": [["19,964","eligible ten-second ECGs"],["1,740","people in the held-out test set"]],
+  "metrics": [["roc_auc","ROC-AUC"],["average_precision","Average precision"]],
+  "chartnote": "ROC-AUC and average precision summarize how the models rank records. About 16% of test ECGs were positive, which sets the average precision of the constant-score baseline.",
+  "accent": "#176653",
+  "source": "https://physionet.org/content/ptb-xl/1.0.3/",
+  "repo": "https://github.com/RajAlwaysWins/ecg-heart-rhythm-classification",
+  "site": "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/"
+}

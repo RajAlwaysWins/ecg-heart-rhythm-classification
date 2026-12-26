@@ -1,0 +1,137 @@
+{
+  "partitions": {
+    "train": {
+      "recordings": 15977,
+      "patients": 13925,
+      "positive": 2623
+    },
+    "validation": {
+      "recordings": 1994,
+      "patients": 1786,
+      "positive": 327
+    },
+    "test": {
+      "recordings": 1993,
+      "patients": 1740,
+      "positive": 327
+    }
+  },
+  "test_metrics": [
+    {
+      "model": "Class prior",
+      "roc_auc": 0.5,
+      "average_precision": 0.16407425990968388
+    },
+    {
+      "model": "Logistic regression",
+      "threshold": 0.22791275121299673,
+      "true_negative": 1430,
+      "false_positive": 236,
+      "false_negative": 126,
+      "true_positive": 201,
+      "sensitivity": 0.6146788990825688,
+      "precision": 0.459954233409611,
+      "by_rhythm": {
+        "AFIB": {
+          "total": 152,
+          "detected": 114
+        },
+        "AFLT": {
+          "total": 7,
+          "detected": 6
+        },
+        "BIGU": {
+          "total": 8,
+          "detected": 7
+        },
+        "PSVT": {
+          "total": 2,
+          "detected": 2
+        },
+        "SBRAD": {
+          "total": 63,
+          "detected": 15
+        },
+        "STACH": {
+          "total": 82,
+          "detected": 57
+        },
+        "SVARR": {
+          "total": 14,
+          "detected": 1
+        },
+        "SVTAC": {
+          "total": 3,
+          "detected": 3
+        },
+        "TRIGU": {
+          "total": 2,
+          "detected": 2
+        }
+      },
+      "roc_auc": 0.804171209768311,
+      "average_precision": 0.495386537135316
+    },
+    {
+      "model": "Gradient boosting",
+      "threshold": 0.3126062016919512,
+      "true_negative": 1577,
+      "false_positive": 89,
+      "false_negative": 72,
+      "true_positive": 255,
+      "sensitivity": 0.7798165137614679,
+      "precision": 0.7412790697674418,
+      "by_rhythm": {
+        "AFIB": {
+          "total": 152,
+          "detected": 126
+        },
+        "AFLT": {
+          "total": 7,
+          "detected": 6
+        },
+        "BIGU": {
+          "total": 8,
+          "detected": 5
+        },
+        "PSVT": {
+          "total": 2,
+          "detected": 2
+        },
+        "SBRAD": {
+          "total": 63,
+          "detected": 37
+        },
+        "STACH": {
+          "total": 82,
+          "detected": 79
+        },
+        "SVARR": {
+          "total": 14,
+          "detected": 1
+        },
+        "SVTAC": {
+          "total": 3,
+          "detected": 3
+        },
+        "TRIGU": {
+          "total": 2,
+          "detected": 1
+        }
+      },
+      "roc_auc": 0.9345866787081806,
+      "average_precision": 0.8314628224362308
+    }
+  ],
+  "positive_rhythm_labels": {
+    "SBRAD": 632,
+    "AFLT": 73,
+    "AFIB": 1510,
+    "STACH": 826,
+    "SVTAC": 27,
+    "BIGU": 80,
+    "TRIGU": 20,
+    "PSVT": 24,
+    "SVARR": 157
+  }
+}
